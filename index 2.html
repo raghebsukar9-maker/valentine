@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Valentine?</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, #ffdee9, #b5fffc);
+      overflow: hidden;
+    }
+    .card {
+      background: white;
+      padding: 28px;
+      border-radius: 20px;
+      text-align: center;
+      box-shadow: 0 20px 60px rgba(0,0,0,.2);
+      width: min(420px, 90%);
+      position: relative;
+    }
+    h1 {
+      margin-bottom: 10px;
+      font-size: 30px;
+    }
+    p {
+      margin-bottom: 20px;
+    }
+    button {
+      border: none;
+      border-radius: 999px;
+      padding: 14px 22px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    #yesBtn {
+      background: #ff2e63;
+      color: white;
+    }
+    #noBtn {
+      background: #eee;
+      position: absolute;
+      left: 20px;
+      top: 140px;
+    }
+    .overlay {
+      position: fixed;
+      inset: 0;
+      display: none;
+      place-items: center;
+      background: rgba(0,0,0,.4);
+    }
+    .overlay.show {
+      display: grid;
+    }
+    .modal {
+      background: white;
+      padding: 30px;
+      border-radius: 20px;
+      text-align: center;
+      width: min(420px, 90%);
+    }
+  </style>
+</head>
+<body>
+
+<div class="card" id="card">
+  <h1>Hey my love 💘</h1>
+  <p>Will you be my Valentine?</p>
+  <button id="yesBtn">YES 😍</button>
+  <button id="noBtn">NO 🙃</button>
+</div>
+
+<div class="overlay" id="overlay">
+  <div class="modal">
+    <h2>You said YES! 😭💖</h2>
+    <p>Congratulations. You just agreed to unlimited kisses, snacks, and one romantic date chosen by me.</p>
+    <button onclick="closeModal()">Okay 😌</button>
+  </div>
+</div>
+
+<script>
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
+const overlay = document.getElementById("overlay");
+
+function moveNoButton() {
+  const pad = 20;
+  const vw = window.innerWidth;
+  const vh = window.innerHeight;
+  const rect = noBtn.getBoundingClientRect();
+
+  const x = pad + Math.random() * (vw - rect.width - pad*2);
+  const y = pad + Math.random() * (vh - rect.height - pad*2);
+
+  noBtn.style.left = x + "px";
+  noBtn.style.top = y + "px";
+}
+
+["touchstart","mouseover","pointerdown"].forEach(evt => {
+  noBtn.addEventListener(evt, e => {
+    e.preventDefault();
+    moveNoButton();
+  }, {passive:false});
+});
+
+yesBtn.addEventListener("click", () => {
+  overlay.classList.add("show");
+});
+
+function closeModal() {
+  overlay.classList.remove("show");
+}
+
+moveNoButton();
+window.addEventListener("resize", moveNoButton);
+</script>
+
+</body>
+</html>
